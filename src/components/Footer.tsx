@@ -105,18 +105,9 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/employees" className="hover:text-white transition-colors">
-                  The Specialists
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="#results"
-                  onClick={(e) => handleHashClick(e, '#results')}
-                  className="hover:text-white transition-colors"
-                >
+                <Link to="/work" className="hover:text-white transition-colors">
                   Selected Work
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

@@ -7,7 +7,8 @@ import { HomePage } from './pages/HomePage';
 
 // Lazy load secondary routes for optimal initial bundle size and instant mobile LCP
 const FounderPage = lazy(() => import('./pages/FounderPage').then((m) => ({ default: m.FounderPage })));
-const EmployeesPage = lazy(() => import('./pages/EmployeesPage').then((m) => ({ default: m.EmployeesPage })));
+const WorkPage = lazy(() => import('./pages/WorkPage').then((m) => ({ default: m.WorkPage })));
+const WorkDetailPage = lazy(() => import('./pages/WorkDetailPage').then((m) => ({ default: m.WorkDetailPage })));
 const SplitScreenLayout = lazy(() => import('./components/split-screen/SplitScreenLayout').then((m) => ({ default: m.SplitScreenLayout })));
 const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
 const InsightsPage = lazy(() => import('./pages/InsightsPage').then((m) => ({ default: m.InsightsPage })));
@@ -19,7 +20,7 @@ const ScrollToTop: React.FC = () => {
 
   useEffect(() => {
     if (hash) return;
-    if (pathname !== '/about' && pathname !== '/work') {
+    if (pathname !== '/about') {
       if (window.__lenis) {
         window.__lenis.scrollTo(0, { immediate: true });
       }
@@ -39,7 +40,7 @@ const AnimatedRoutes: React.FC = () => {
         <Routes
           location={location}
           key={
-            location.pathname.startsWith('/about') || location.pathname.startsWith('/work')
+            location.pathname.startsWith('/about')
               ? 'split-screen-shared'
               : location.pathname
           }
@@ -47,13 +48,15 @@ const AnimatedRoutes: React.FC = () => {
           {/* Flagship Home Page */}
           <Route path="/" element={<HomePage />} />
 
-          {/* Dedicated Sequential Leadership & Team Pages */}
+          {/* Dedicated Founder & Leadership Page */}
           <Route path="/founder" element={<FounderPage />} />
-          <Route path="/employees" element={<EmployeesPage />} />
 
-          {/* Split Screen Shared Layout Routes */}
+          {/* Interbrand-Style Work Showcase & Client Detail Pages */}
+          <Route path="/work" element={<WorkPage />} />
+          <Route path="/work/:slug" element={<WorkDetailPage />} />
+
+          {/* About Split Screen Route */}
           <Route path="/about" element={<SplitScreenLayout initialPanel="about" />} />
-          <Route path="/work" element={<SplitScreenLayout initialPanel="work" />} />
 
           {/* Inner Distinct Pages */}
           <Route path="/services" element={<ServicesPage />} />

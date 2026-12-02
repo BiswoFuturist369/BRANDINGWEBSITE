@@ -116,7 +116,7 @@ export const FounderPage: React.FC = () => {
             </motion.div>
           </div>
 
-          {/* Next Page CTA Button to Employees & Specialists Page */}
+          {/* Next Page CTA Button to Selected Work Showcase */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -124,19 +124,19 @@ export const FounderPage: React.FC = () => {
             className="pt-12 border-t border-white/10 flex flex-col items-center text-center"
           >
             <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50 mb-6">
-              NEXT · THE TEAM BEHIND URBRAND 360
+              NEXT · SELECTED CLIENT WORK
             </span>
 
             <Link
-              to="/employees"
+              to="/work"
               className="group relative w-full sm:w-auto inline-flex flex-col sm:flex-row items-center gap-4 sm:gap-5 px-6 sm:px-8 md:px-12 py-5 sm:py-6 md:py-7 rounded-[24px] sm:rounded-full bg-[#0A0A0A] border border-white/25 hover:border-[#E11D2A] hover:bg-[#141414] transition-all duration-300 shadow-2xl"
             >
               <div className="text-center sm:text-left">
                 <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#E11D2A] mb-1">
-                  04 SPECIALISTS · PHOTOS & PROFILES
+                  PORTFOLIO · WEBSITES, BACKEND &amp; PAYMENTS
                 </span>
                 <span className="font-serif text-[22px] sm:text-[26px] md:text-[32px] leading-tight sm:leading-none text-white group-hover:text-white">
-                  Explore the team and their expertise
+                  Explore our flagship client work
                 </span>
               </div>
 

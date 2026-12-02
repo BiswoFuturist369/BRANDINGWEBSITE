@@ -2,14 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { FOUNDER_DATA, EMPLOYEES_DATA } from '../data/team';
+import { FOUNDER_DATA } from '../data/team';
 
 export const LeadershipGatewaySection: React.FC = () => {
-  const previewAvatars = [
-    { name: FOUNDER_DATA.name, image: FOUNDER_DATA.image, isFounder: true },
-    ...EMPLOYEES_DATA.map((e) => ({ name: e.name, image: e.image, isFounder: false })),
-  ];
-
   return (
     <section
       id="founder"
@@ -23,7 +18,7 @@ export const LeadershipGatewaySection: React.FC = () => {
         {/* Eyebrow — Increased font size */}
         <div className="mb-6">
           <span className="font-mono text-[14px] sm:text-[15px] md:text-[16px] uppercase tracking-[0.22em] text-[#FF3B47] font-bold">
-            LEADERSHIP &amp; SPECIALISTS
+            FOUNDER &amp; LEADERSHIP
           </span>
         </div>
 
@@ -34,7 +29,7 @@ export const LeadershipGatewaySection: React.FC = () => {
             <span className="italic text-[#FF3B47]">personally accountable.</span>
           </h2>
           <p className="font-sans text-[17px] md:text-[19px] leading-[1.65] text-white/85 font-light mt-6 max-w-2xl">
-            Meet our Founder &amp; CEO Vaishnavi Ahuja and explore the dedicated domain specialists who execute your brand, marketing, financial compliance, and automation strategy.
+            Meet our Founder &amp; CEO Vaishnavi Ahuja — bringing strategic leadership, cross-industry executive insight, and founder-level accountability to your brand, growth, and technology roadmap.
           </p>
         </div>
 
@@ -55,40 +50,30 @@ export const LeadershipGatewaySection: React.FC = () => {
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8 lg:gap-12">
               {/* Left Info + Giant Button Text */}
               <div className="flex-1">
-                {/* Overlapping Red-Ringed Team Avatars Preview */}
+                {/* Single Red-Ringed Founder Avatar Preview */}
                 <div className="flex flex-wrap items-center gap-3 sm:gap-5 mb-5 sm:mb-7">
-                  <div className="flex -space-x-2.5 sm:-space-x-3">
-                    {previewAvatars.map((person, index) => (
-                      <div
-                        key={person.name}
-                        className={`relative rounded-full p-0.5 ring-2 ${
-                          person.isFounder ? 'ring-[#E11D2A] z-20' : 'ring-white/40 z-10'
-                        } bg-[#0A0A0A] w-10 h-10 sm:w-14 sm:h-14 overflow-hidden transition-transform duration-300 group-hover:scale-105`}
-                        style={{ transitionDelay: `${index * 40}ms` }}
-                      >
-                        <img
-                          src={person.image}
-                          alt={person.name}
-                          className="w-full h-full object-cover rounded-full grayscale contrast-115"
-                          loading="lazy"
-                        />
-                      </div>
-                    ))}
+                  <div className="relative rounded-full p-0.5 ring-2 ring-[#E11D2A] bg-[#0A0A0A] w-14 h-14 sm:w-16 sm:h-16 overflow-hidden transition-transform duration-300 group-hover:scale-105">
+                    <img
+                      src={FOUNDER_DATA.image}
+                      alt={FOUNDER_DATA.name}
+                      className="w-full h-full object-cover rounded-full grayscale contrast-115"
+                      loading="lazy"
+                    />
                   </div>
                   <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#FF3B47] font-bold">
-                    01 FOUNDER · 04 SPECIALISTS
+                    {FOUNDER_DATA.role}
                   </div>
                 </div>
 
                 {/* Primary Explicit Button Headline (Fluids Clamped) */}
                 <div className="font-display text-[clamp(22px,3.2vw,46px)] leading-[1.1] text-white group-hover:text-white transition-colors max-w-full">
-                  Tap on it to know about the founder and the team
+                  Tap on it to know about the founder
                 </div>
 
                 <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-white/80">
-                  <span className="text-white">Step 01: Company Owner Details</span>
+                  <span className="text-white">Vaishnavi Ahuja</span>
                   <span className="text-[#FF3B47]">→</span>
-                  <span>Step 02: The Team &amp; Their Expertise</span>
+                  <span>Vision, Leadership &amp; Principles</span>
                 </div>
               </div>
 

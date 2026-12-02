@@ -109,7 +109,7 @@ export const ContactPage: React.FC = () => {
                       Thank you, {formData.name || 'Partner'}.
                     </h2>
                     <p className="font-sans text-[16px] font-light text-white/80 leading-relaxed max-w-xl">
-                      Your brief has been delivered directly to the executive office of Vaishnavi Ahuja and our specialist leads. We will review your requirements and respond within one business day.
+                      Your brief has been delivered directly to the executive office of Vaishnavi Ahuja. We will review your requirements and respond within one business day.
                     </p>
                     <div className="pt-6 border-t border-white/10 flex items-center justify-between">
                       <span className="font-mono text-[11px] text-white/40">REF: URB-{Date.now().toString().slice(-6)}</span>

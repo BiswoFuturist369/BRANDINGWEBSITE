@@ -56,7 +56,7 @@ export const AboutAccordion: React.FC = () => {
                 >
                   <div className="pb-8 pt-2 pl-12 pr-4 space-y-6">
                     <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E11D2A]">
-                      Led by {service.ledBy}
+                      {service.practice}
                     </div>
 
                     <p className="font-sans text-sm sm:text-base leading-relaxed text-[#0A0A0A]/75 max-w-2xl font-light">

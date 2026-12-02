@@ -10,6 +10,7 @@ import { AboutSection } from '../components/AboutSection';
 import { ProcessSection } from '../components/ProcessSection';
 import { FreeAssessmentSection } from '../components/FreeAssessmentSection';
 import { GlobalSection } from '../components/GlobalSection';
+import { CaseStudiesGallery } from '../components/CaseStudiesGallery';
 import { LeadershipGatewaySection } from '../components/LeadershipGatewaySection';
 import { TrustSection } from '../components/TrustSection';
 import { ArticlesSection } from '../components/ArticlesSection';
@@ -70,7 +71,10 @@ export const HomePage: React.FC = () => {
         {/* 9. Global Reach (#global, 3D Canvas Continents Globe & Worldwide Hubs) */}
         <GlobalSection />
 
-        {/* 10. Leadership Gateway (#founder, Links to /founder -> /employees) */}
+        {/* 10. Selected Client Work Showcase (#work, Links to /work & /work/:slug) */}
+        <CaseStudiesGallery />
+
+        {/* 11. Founder Gateway (#founder, Links to /founder) */}
         <LeadershipGatewaySection />
 
         {/* 11. Why Clients Trust Us (#trust, 6 items in hairline grid) */}

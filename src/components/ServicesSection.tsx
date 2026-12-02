@@ -102,7 +102,7 @@ export const ServicesSection: React.FC = () => {
                     {service.name}
                   </h3>
                   <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#C71723] font-semibold mt-2">
-                    Led by {service.ledBy}
+                    {service.practice}
                   </div>
                 </div>
 

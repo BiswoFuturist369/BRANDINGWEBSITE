@@ -19,7 +19,7 @@ export const Header: React.FC<HeaderProps> = ({ isPanelExpanded = false }) => {
   const dropdownTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   const [theme, setTheme] = useState<'light' | 'dark'>(
-    location.pathname === '/' ? 'light' : 'dark'
+    location.pathname === '/' || location.pathname.startsWith('/work') ? 'light' : 'dark'
   );
 
   useEffect(() => {
@@ -38,6 +38,8 @@ export const Header: React.FC<HeaderProps> = ({ isPanelExpanded = false }) => {
         } else {
           setTheme('light');
         }
+      } else if (location.pathname.startsWith('/work')) {
+        setTheme('light');
       } else {
         setTheme('dark');
       }
@@ -55,12 +57,12 @@ export const Header: React.FC<HeaderProps> = ({ isPanelExpanded = false }) => {
   }, [location.pathname]);
 
   const navItems = [
-    { label: 'HOME', href: '#home' },
-    { label: 'SERVICES', href: '#services', isDropdown: true },
-    { label: 'PROCESS', href: '#process' },
-    { label: 'RESULTS', href: '#results' },
-    { label: 'FOUNDER', href: '#founder' },
-    { label: 'CONTACT', href: '#contact' },
+    { label: 'HOME', href: '#home', isRoute: false },
+    { label: 'SERVICES', href: '#services', isDropdown: true, isRoute: false },
+    { label: 'WORK', href: '/work', isRoute: true },
+    { label: 'PROCESS', href: '#process', isRoute: false },
+    { label: 'FOUNDER', href: '#founder', isRoute: false },
+    { label: 'CONTACT', href: '#contact', isRoute: false },
   ];
 
   // Interbrand-style 3 Columns
@@ -177,6 +179,29 @@ export const Header: React.FC<HeaderProps> = ({ isPanelExpanded = false }) => {
                       />
                     </button>
                   </div>
+                );
+              }
+
+              if (item.isRoute) {
+                const isWorkActive = location.pathname.startsWith(item.href);
+                return (
+                  <Link
+                    key={item.label}
+                    to={item.href}
+                    onClick={() => {
+                      setMenuOpen(false);
+                      setServicesDropdownOpen(false);
+                    }}
+                    className={`font-mono text-[11px] uppercase tracking-[0.18em] transition-colors duration-200 draw-underline ${
+                      isWorkActive
+                        ? 'text-[#E11D2A] font-bold'
+                        : isLight
+                        ? 'text-[#0A0A0A]/80 hover:text-[#E11D2A]'
+                        : 'text-white/80 hover:text-[#E11D2A]'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
                 );
               }
 
@@ -414,6 +439,21 @@ export const Header: React.FC<HeaderProps> = ({ isPanelExpanded = false }) => {
                         </div>
                       )}
                     </div>
+                  );
+                }
+
+                if (item.isRoute) {
+                  return (
+                    <Link
+                      key={item.label}
+                      to={item.href}
+                      onClick={() => setMenuOpen(false)}
+                      className={`font-mono text-[12px] uppercase tracking-[0.18em] py-2 border-b border-inherit/10 ${
+                        location.pathname.startsWith(item.href) ? 'text-[#E11D2A] font-bold' : ''
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
                   );
                 }
 

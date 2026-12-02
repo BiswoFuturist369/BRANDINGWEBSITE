@@ -70,8 +70,8 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     category: 'Taxation',
     readTime: '8 min read',
     date: 'November 2025',
-    author: 'Sanjeev Panjwani',
-    authorRole: 'Chartered Accountant | Taxation & Finance',
+    author: 'URBrand 360 Finance Practice',
+    authorRole: 'Chartered Accountant · Taxation & Finance',
     coverImage: 'https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?q=80&w=1000&auto=format&fit=crop',
     content: [
       'Operating across global jurisdictions brings multi-regulatory requirements that must be anticipated at the brand architecture stage, not retroactively patched.',

@@ -113,7 +113,7 @@ export const ServicesPage: React.FC = () => {
             <div className="lg:col-span-7 pl-0 lg:pl-6 space-y-10">
               <div className="space-y-4">
                 <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E11D2A] block">
-                  DISCIPLINE {currentService.number} · LED BY {currentService.ledBy}
+                  DISCIPLINE {currentService.number} · {currentService.practice}
                 </span>
                 <h2 className="font-serif text-[32px] md:text-[44px] leading-[1.08] text-white">
                   {currentService.headline}
