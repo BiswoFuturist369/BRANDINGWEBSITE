@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { CustomCursor } from './components/CustomCursor';
 import { SmoothScroll } from './components/SmoothScroll';
+import { AmbientAudioPlayer } from './components/AmbientAudioPlayer';
 import { HomePage } from './pages/HomePage';
 
 // Lazy load secondary routes for optimal initial bundle size and instant mobile LCP
@@ -84,6 +85,7 @@ export const App: React.FC = () => {
 
         <ScrollToTop />
         <AnimatedRoutes />
+        <AmbientAudioPlayer />
       </SmoothScroll>
     </BrowserRouter>
   );

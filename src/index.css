@@ -160,3 +160,13 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Ambient Audio Equalizer Bar Animation */
+@keyframes urbrandEq {
+  0% {
+    transform: scaleY(0.35);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
